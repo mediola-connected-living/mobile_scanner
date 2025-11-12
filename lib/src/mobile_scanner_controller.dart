@@ -33,6 +33,7 @@ class MobileScannerController extends ValueNotifier<MobileScannerState> {
     this.returnImage = false,
     this.torchEnabled = false,
     this.invertImage = false,
+    this.autoRotate = true,
     this.autoZoom = false,
     this.initialZoom,
   }) : detectionTimeoutMs =
@@ -107,6 +108,11 @@ class MobileScannerController extends ValueNotifier<MobileScannerState> {
   ///
   /// Defaults to false.
   final bool torchEnabled;
+
+  /// Whether the camera should auto rotate on device orientation changes.
+  ///
+  /// Defaults to true.
+  final bool autoRotate;
 
   /// Whether the camera should auto zoom if the detected code is to far from
   /// the camera.
@@ -192,18 +198,20 @@ class MobileScannerController extends ValueNotifier<MobileScannerState> {
           value = value.copyWith(zoomScale: zoomScale);
         });
 
-    if (MobileScannerPlatform.instance
-        case final MethodChannelMobileScanner implementation
-        when defaultTargetPlatform != TargetPlatform.macOS) {
-      _deviceOrientationSubscription = implementation
-          .deviceOrientationChangedStream
-          .listen((DeviceOrientation orientation) {
-            if (_isDisposed) {
-              return;
-            }
+    if (autoRotate) {
+      if (MobileScannerPlatform.instance
+          case final MethodChannelMobileScanner implementation
+          when defaultTargetPlatform != TargetPlatform.macOS) {
+        _deviceOrientationSubscription = implementation
+            .deviceOrientationChangedStream
+            .listen((DeviceOrientation orientation) {
+              if (_isDisposed) {
+                return;
+              }
 
-            value = value.copyWith(deviceOrientation: orientation);
-          });
+              value = value.copyWith(deviceOrientation: orientation);
+            });
+      }
     }
   }
 
