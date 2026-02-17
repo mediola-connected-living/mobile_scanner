@@ -39,9 +39,6 @@ flutter:
       ios:
         pluginClass: MobileScannerPlugin
         sharedDarwinSource: true
-      macos:
-        pluginClass: MobileScannerPlugin
-        sharedDarwinSource: true
       web:
         pluginClass: MobileScannerWeb
         fileName: src/web/mobile_scanner_web.dart
